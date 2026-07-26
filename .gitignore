@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+client/build/
+server/data/
+.rp6502
+.vscode/.cmaketools.json
