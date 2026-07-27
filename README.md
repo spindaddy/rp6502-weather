@@ -1,32 +1,28 @@
-# RP6502 BBS Chat
+# RP6502 Weather
 
-Classic flow:
+Graphical weather dashboard for the Picocomputer. Enter a US ZIP and see current conditions, a 5-day forecast, and alerts.
 
-1. **Log in** with a handle  
-2. **Main menu** — pick what to do  
-3. **Chat room** — talk, then `/menu` to go back  
+Requires **RP6502-RIA-W** (Wi‑Fi) + **RP6502-VGA**. Uses free plain-HTTP APIs (modem is TCP-only, no TLS):
 
-## Start server
+| Service | Role |
+|---------|------|
+| [zippopotam.us](http://api.zippopotam.us) | ZIP → city / lat / lon |
+| [Open-Meteo](http://api.open-meteo.com) | Current + daily forecast |
+| [wttr.in](http://wttr.in) | Alerts when present |
 
-```bash
-cd server
-python3 chat_server.py
+## Build
+
+From `client/` with the RP6502 cc65 kit:
+
+```text
+client/build/weather.rp6502
 ```
 
-- Browser: http://127.0.0.1:8080/  
-- Terminal: `nc <your-lan-ip> 2323`  
+## Run
 
-## Main menu
+1. Wi‑Fi: `SET RF 1`, `SET SSID`, `SET PASS` as needed.
+2. Load `weather.rp6502` on hardware (BINARY load if no USB drive).
+3. On the VGA screen: type a 5-digit ZIP, **Enter** to fetch.
+4. **Enter** again for another ZIP, **Esc** / **Q** to quit.
 
-| Key | Action |
-|-----|--------|
-| **C** | Enter chat room |
-| **W** | Who is online |
-| **H** | Help |
-| **G** | Goodbye / hang up |
-
-In chat: type normally. `/menu` returns to the menu. `/quit` hangs up.
-
-## Picocomputer
-
-Run `client/build/chat.rp6502` on **RP6502-RIA-W** (Wi‑Fi required). After dialing, enter your handle, then `C` for chat. The emulator has no modem — use browser/`nc` to test.
+Keyboard works on the Picocomputer and via the USB serial `TTY:` console.

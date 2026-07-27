@@ -2,6 +2,5 @@
 __pycache__/
 *.pyc
 client/build/
-server/data/
 .rp6502
 .vscode/.cmaketools.json
